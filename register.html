@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><base target="_top"><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="utf-8"><title>Create Account</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:#34165e;background:radial-gradient(circle at 10% 0,#fff 0,transparent 35%),linear-gradient(145deg,#e7c8ff,#f8f3ff 55%,#bca0f5);min-height:100vh;padding:20px}.wrap{max-width:440px;margin:auto}.brand{text-align:center;font-size:38px;font-weight:1000;line-height:.95;letter-spacing:-2px;color:#fff;text-shadow:2px 3px #35104e,-2px -2px #35104e,2px -2px #35104e,-2px 2px #35104e}.brand span{color:#ffcb27}.tag{text-align:center;font-size:13px;margin:12px 0 20px}.panel{background:#ffffffeb;border-radius:24px;padding:24px;box-shadow:0 8px 30px #7132a926}h1{text-align:center;font-size:27px;margin:6px 0}p{text-align:center;color:#67577e;font-size:14px}label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}input:not([type=checkbox]){width:100%;padding:13px;border:1px solid #cbb5e8;border-radius:12px;font:inherit;background:#faf7ff;color:#301450}input:focus{outline:2px solid #7753d4}.pass{position:relative}.pass input{padding-right:65px}.toggle{position:absolute;right:8px;top:7px;border:0;background:transparent;color:#6329a1;padding:7px;font-weight:bold}.opt{display:flex;gap:8px;align-items:flex-start;font-weight:normal;line-height:1.4}.opt input{accent-color:#7753d4;width:18px;height:18px;flex-shrink:0}.primary{width:100%;margin-top:18px;padding:15px;border:2px solid white;border-radius:28px;background:linear-gradient(#b749ea,#75149d);color:white;font-size:16px;font-weight:bold;box-shadow:0 4px 0 #d5b6e8}.primary:disabled{opacity:.6}.secondary{display:block;margin:15px auto 0;border:0;background:none;color:#642ca5;font-weight:bold;padding:10px}.status{font-size:14px;line-height:1.5;margin-top:14px;overflow-wrap:anywhere}.status.bad{color:#a51d43}.status.good{color:#126f51}small{display:block;color:#67577e;margin-top:6px;font-size:12px}button{cursor:pointer}button:focus-visible{outline:3px solid #381060}</style></head><body><main class="wrap"><section class="panel"><h1>Create Account</h1><form id="form"><label for="nickname">Nickname</label><input id="nickname" maxlength="30" required autocomplete="nickname" placeholder="Enter your nickname"><label for="classCode">Class Code</label><input id="classCode" maxlength="20" required placeholder="e.g. 1 Ruby"><label for="email">Email</label><input id="email" type="email" maxlength="150" required autocomplete="email" placeholder="Enter email address"><label for="password">Password</label><div class="pass"><input id="password" type="password" minlength="8" maxlength="128" required autocomplete="new-password" placeholder="Enter password"><button class="toggle" type="button" data-target="password">Show</button></div><small>At least 8 characters. Use a unique password.</small><label for="confirm">Confirm Password</label><div class="pass"><input id="confirm" type="password" required autocomplete="new-password" placeholder="Confirm password"><button class="toggle" type="button" data-target="confirm">Show</button></div><label class="opt"><input id="ranking" type="checkbox"> Show my nickname in Top 10 Ranking (optional)</label><small>Your profile is used for learning records. Do not use your full name as a nickname.</small><button class="primary" id="submit">CREATE ACCOUNT</button><div id="status" class="status" role="status" aria-live="polite"></div></form><button class="secondary" id="back" type="button">Already registered? Go back to Login</button></section></main><script>
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwR0keBltACAbf4docs5-2Kn0N1aUPyxH5mRPth4ZGmvnUdZy-2nzfCkxa3ZM8yClht/exec";
+const $ = id => document.getElementById(id);
+function msg(s,ok=false){ $('status').textContent=s; $('status').className='status '+(ok?'good':'bad'); }
+function goBack(){
+  if(window.AppInventor && typeof window.AppInventor.setWebViewString==='function') window.AppInventor.setWebViewString('BACK_TO_WELCOME');
+  else msg('Return to the Welcome screen and select Login.',true);
+}
+document.querySelectorAll('.toggle').forEach(b=>b.onclick=()=>{const x=$(b.dataset.target);x.type=x.type==='password'?'text':'password';b.textContent=x.type==='password'?'Show':'Hide'});
+$('back').onclick=goBack;
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  if($('password').value!==$('confirm').value){msg('Passwords do not match.');return;}
+  const data={action:'register',nickname:$('nickname').value.trim(),classCode:$('classCode').value.trim(),email:$('email').value.trim(),password:$('password').value,ranking:$('ranking').checked};
+  if(!data.nickname||!data.classCode){msg('Please complete all fields.');return;}
+  $('submit').disabled=true;msg('Creating account…',true);
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),45000);
+  try{
+    const response=await fetch(WEB_APP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(data),redirect:'follow',credentials:'omit',signal:controller.signal});
+    if(!response.ok)throw Error('HTTP error');
+    const r=await response.json();
+    if(r.ok===true){$('form').reset();msg('Account created successfully! Return to Login.',true);$('back').textContent='Continue to Welcome / Login';}
+    else msg(r.message||'Registration failed.');
+  }catch(err){msg('Unable to confirm registration. Check your connection and deployment. If already registered, use Login.');}
+  finally{clearTimeout(timer);$('submit').disabled=false;}
+};
+</script></body></html>
