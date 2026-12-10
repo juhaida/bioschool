@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LO1 Ratio of Quantities</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      background: linear-gradient(180deg, #f7f1ff, #efe5ff);
+      color: #3b255f;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #8c5cff, #b384ff);
+      color: white;
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(118, 77, 188, 0.25);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+
+    .hero p {
+      margin: 6px 0;
+      font-size: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe57f;
+      color: #5b3f00;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 18px;
+      margin-top: 18px;
+      box-shadow: 0 8px 24px rgba(86, 47, 138, 0.1);
+      border: 2px solid #eadbff;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #6a35b1;
+      font-size: 1.35rem;
+    }
+
+    h3 {
+      color: #7b43c5;
+      margin-bottom: 8px;
+    }
+
+    .lo-box, .sc-box {
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    .lo-box {
+      background: #efe5ff;
+      border-left: 6px solid #8a54e8;
+    }
+
+    .sc-box {
+      background: #e6fff5;
+      border-left: 6px solid #1fa971;
+    }
+
+    .note-box {
+      background: #fff6d8;
+      border-left: 6px solid #f0b429;
+      padding: 14px;
+      border-radius: 16px;
+      margin-top: 14px;
+    }
+
+    .example {
+      background: #faf6ff;
+      border: 2px dashed #d5b8ff;
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .emoji-row {
+      font-size: 2.2rem;
+      line-height: 1.6;
+      letter-spacing: 4px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .ratio-answer {
+      background: #efe7ff;
+      color: #5f2fb1;
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .bar-model {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 14px 0 8px;
+      border: 2px solid #5d4a7a;
+      border-radius: 10px;
+      overflow: hidden;
+      max-width: 100%;
+    }
+
+    .bar {
+      min-width: 44px;
+      padding: 10px 8px;
+      text-align: center;
+      font-weight: bold;
+      color: #2d2141;
+      border-right: 1px solid #5d4a7a;
+      flex: 1;
+    }
+
+    .bar:last-child {
+      border-right: none;
+    }
+
+    .pink { background: #ffd2ea; }
+    .yellow { background: #ffe66a; }
+    .blue { background: #bfe3ff; }
+    .green { background: #c9f5d0; }
+    .purple { background: #e3d4ff; }
+    .orange { background: #ffd6a3; }
+
+    .steps {
+      margin: 10px 0 0 0;
+      padding-left: 20px;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .practice {
+      background: #f7faff;
+      border: 2px solid #d8e7ff;
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    details {
+      margin-top: 10px;
+      background: #f1ebff;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: #6135af;
+    }
+
+    .quick-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .quick-table th,
+    .quick-table td {
+      border: 1px solid #dac8ff;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .quick-table th {
+      background: #eadcff;
+      color: #5a319c;
+    }
+
+    .footer-box {
+      background: #6f3fd1;
+      color: white;
+      text-align: center;
+      padding: 16px;
+      border-radius: 18px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    @media (min-width: 700px) {
+      .mini-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="hero">
+      <div class="badge">LO1 • 4.1.1</div>
+      <h1>Ratio of Quantities</h1>
+      <p><strong>Represent the relationship between quantities using ratio.</strong></p>
+      <p>Learn ratio of 2 quantities, ratio of 3 quantities, same units and different units.</p>
+    </div>
+
+    <div class="card">
+      <h2>Learning Objective</h2>
+      <div class="lo-box">
+        Students are able to represent the relationship between quantities in the form of
+        <strong>a : b</strong> and <strong>a : b : c</strong>.
+      </div>
+
+      <div class="sc-box">
+        <strong>Success Criteria:</strong><br>
+        I can:
+        <ul>
+          <li>write a ratio of 2 quantities correctly,</li>
+          <li>write a ratio of 3 quantities correctly,</li>
+          <li>use the correct order of quantities,</li>
+          <li>convert units first when the units are different.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>What is a Ratio?</h2>
+      <p>
+        A <strong>ratio</strong> compares quantities. Ratio tells us how much of one quantity there is
+        compared to another quantity.
+      </p>
+      <div class="note-box">
+        <strong>Important:</strong>
+        <ul>
+          <li>The order is very important.</li>
+          <li>Write ratio using a colon <strong>:</strong></li>
+          <li>If the units are different, convert them to the <strong>same unit first</strong>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Ratio of 2 Quantities</h2>
+
+      <div class="example">
+        <h3>Example 1: Cute Fruits 🍓🍌</h3>
+        <p>There are <strong>2 strawberries</strong> and <strong>4 bananas</strong>.</p>
+
+        <div class="emoji-row">🍓 🍓 &nbsp;&nbsp; 🍌 🍌 🍌 🍌</div>
+
+        <p><strong>Strawberries : Bananas = 2 : 4</strong></p>
+        <p><strong>Bananas : Strawberries = 4 : 2</strong></p>
+
+        <div class="ratio-answer">Remember: the order changes the answer.</div>
+      </div>
+
+      <div class="example">
+        <h3>Bar Model</h3>
+        <p>The bar model below shows the ratio of pink to blue as <strong>2 : 3</strong>.</p>
+
+        <div class="bar-model">
+          <div class="bar pink">P</div>
+          <div class="bar pink">P</div>
+          <div class="bar blue">B</div>
+          <div class="bar blue">B</div>
+          <div class="bar blue">B</div>
+        </div>
+
+        <p><strong>Pink : Blue = 2 : 3</strong></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Ratio of 3 Quantities (Same Units)</h2>
+
+      <div class="example">
+        <h3>Example 2: Red, Blue and Green Pens</h3>
+        <p>There are <strong>3 red pens</strong>, <strong>2 blue pens</strong> and <strong>5 green pens</strong>.</p>
+
+        <div class="emoji-row">🖍️ 🖍️ 🖍️ &nbsp; 🖊️ 🖊️ &nbsp; ✏️ ✏️ ✏️ ✏️ ✏️</div>
+
+        <p><strong>Red : Blue : Green = 3 : 2 : 5</strong></p>
+      </div>
+
+      <div class="example">
+        <h3>Bar Model</h3>
+        <p>The bar model shows the ratio of pink : yellow : blue as <strong>2 : 3 : 4</strong>.</p>
+
+        <div class="bar-model">
+          <div class="bar pink">P</div>
+          <div class="bar pink">P</div>
+          <div class="bar yellow">Y</div>
+          <div class="bar yellow">Y</div>
+          <div class="bar yellow">Y</div>
+          <div class="bar blue">B</div>
+          <div class="bar blue">B</div>
+          <div class="bar blue">B</div>
+          <div class="bar blue">B</div>
+        </div>
+
+        <p><strong>Pink : Yellow : Blue = 2 : 3 : 4</strong></p>
+      </div>
+
+      <div class="note-box">
+        <strong>Tip:</strong> If all quantities count objects, they are already in the same unit.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Ratio with the Same Unit</h2>
+
+      <div class="example">
+        <h3>Example 3: Lengths in cm</h3>
+        <p>A ribbon is <strong>6 cm</strong> long and another ribbon is <strong>9 cm</strong> long.</p>
+        <p><strong>Ratio = 6 : 9</strong></p>
+        <p>You may also simplify it to <strong>2 : 3</strong>.</p>
+      </div>
+
+      <div class="example">
+        <h3>Example 4: Masses in g</h3>
+        <p>A bag of sweets has <strong>200 g</strong> and another has <strong>500 g</strong>.</p>
+        <p><strong>Ratio = 200 : 500 = 2 : 5</strong></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Ratio with Different Units</h2>
+
+      <div class="note-box">
+        <strong>Rule:</strong> If the units are different, convert them to the same unit first.
+      </div>
+
+      <div class="mini-grid">
+        <div class="example">
+          <h3>Example 5: 1 m and 50 cm</h3>
+          <p>Find the ratio of <strong>1 m : 50 cm</strong>.</p>
+          <ol class="steps">
+            <li>Convert 1 m to 100 cm</li>
+            <li>Ratio = 100 : 50</li>
+            <li>Simplify = <strong>2 : 1</strong></li>
+          </ol>
+          <div class="ratio-answer">Answer: 2 : 1</div>
+        </div>
+
+        <div class="example">
+          <h3>Example 6: 2 kg and 500 g</h3>
+          <p>Find the ratio of <strong>2 kg : 500 g</strong>.</p>
+          <ol class="steps">
+            <li>Convert 2 kg to 2000 g</li>
+            <li>Ratio = 2000 : 500</li>
+            <li>Simplify = <strong>4 : 1</strong></li>
+          </ol>
+          <div class="ratio-answer">Answer: 4 : 1</div>
+        </div>
+      </div>
+
+      <div class="example">
+        <h3>Example 7: 1.5 litres and 500 ml</h3>
+        <p>Find the ratio of <strong>1.5 l : 500 ml</strong>.</p>
+        <ol class="steps">
+          <li>Convert 1.5 l to 1500 ml</li>
+          <li>Ratio = 1500 : 500</li>
+          <li>Simplify = <strong>3 : 1</strong></li>
+        </ol>
+        <div class="ratio-answer">Answer: 3 : 1</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5. Quick Summary</h2>
+
+      <table class="quick-table">
+        <tr>
+          <th>Situation</th>
+          <th>How to Write the Ratio</th>
+        </tr>
+        <tr>
+          <td>2 quantities</td>
+          <td>Write in the form <strong>a : b</strong></td>
+        </tr>
+        <tr>
+          <td>3 quantities</td>
+          <td>Write in the form <strong>a : b : c</strong></td>
+        </tr>
+        <tr>
+          <td>Same units</td>
+          <td>Write the ratio directly</td>
+        </tr>
+        <tr>
+          <td>Different units</td>
+          <td>Convert to the <strong>same unit first</strong></td>
+        </tr>
+        <tr>
+          <td>Order of quantities</td>
+          <td>Follow the order in the question carefully</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>6. Try These!</h2>
+
+      <div class="practice">
+        <h3>Question 1</h3>
+        <p>There are 3 apples and 5 oranges. Write the ratio of apples to oranges.</p>
+        <details>
+          <summary>Show Answer</summary>
+          <p><strong>Apples : Oranges = 3 : 5</strong></p>
+        </details>
+      </div>
+
+      <div class="practice">
+        <h3>Question 2</h3>
+        <p>There are 2 red balls, 4 blue balls and 6 yellow balls. Write the ratio of red : blue : yellow.</p>
+        <details>
+          <summary>Show Answer</summary>
+          <p><strong>Red : Blue : Yellow = 2 : 4 : 6</strong></p>
+        </details>
+      </div>
+
+      <div class="practice">
+        <h3>Question 3</h3>
+        <p>Write the ratio of 3 m to 150 cm.</p>
+        <details>
+          <summary>Show Answer</summary>
+          <p>3 m = 300 cm</p>
+          <p>Ratio = 300 : 150 = <strong>2 : 1</strong></p>
+        </details>
+      </div>
+
+      <div class="practice">
+        <h3>Question 4</h3>
+        <p>Write the ratio of 750 g to 2 kg.</p>
+        <details>
+          <summary>Show Answer</summary>
+          <p>2 kg = 2000 g</p>
+          <p>Ratio = 750 : 2000 = <strong>3 : 8</strong></p>
+        </details>
+      </div>
+    </div>
+
+    <div class="footer-box">
+      Great job! 🌟<br>
+      You have learned how to write ratios of 2 quantities, 3 quantities,
+      same units and different units.
+    </div>
+  </div>
+</body>
+</html>
