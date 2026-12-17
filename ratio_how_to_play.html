@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cara Bermain | Ratio Basket Challenge</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#382454;background:#f4edff}body{background:radial-gradient(ellipse at 10% 0%,#e2d4ff,transparent 45%),linear-gradient(160deg,#f9f5ff,#efe4ff)}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #f2b723;outline-offset:3px}.shell{max-width:480px;margin:auto;min-height:100vh;min-height:100dvh;padding:12px;display:flex;flex-direction:column;gap:12px}.top{display:flex;align-items:center;gap:11px}.exit{width:44px;height:44px;border:0;border-radius:15px;color:white;background:#7545c0;font-weight:bold;font-size:24px;box-shadow:0 4px #523093}.heading{flex:1}.heading h1{font-size:21px;line-height:1.2;margin:0;color:#512995}.en{font-style:italic;font-size:inherit;font-weight:inherit}.heading p{font-size:13px;margin:4px 0 0;color:#6a5287}.progress{display:flex;gap:5px}.progress span{height:6px;border-radius:7px;flex:1;background:#dfd2f5}.progress span.on{background:#8353d0}.card{display:flex;flex-direction:column;flex:1;min-height:0;border:2px solid #d8c4f5;border-radius:24px;background:#fff;overflow:hidden;box-shadow:0 5px 16px #6536a417;padding:16px;gap:10px}.step{font-size:13px;font-weight:bold;color:#7254a1;align-self:flex-start}.art{background:#f7f2ff;border:1px solid #eee4fc;min-height:150px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:1;max-height:250px;padding:12px}.art svg{width:100%;height:auto;max-height:210px}.title{font-size:20px;line-height:1.25;margin:0;text-align:center;color:#5e309e}.copy{font-size:16px;line-height:1.42;text-align:center;margin:0}.copy p{margin:6px 0}.nav{display:flex;gap:10px}.nav button,.play{border:0;border-radius:15px;min-height:48px;padding:10px 12px;font-weight:700;flex:1}.prev{background:#e6d9fa;color:#5a3298}.next,.play{background:#7545c0;color:#fff;box-shadow:0 3px #543194}.nav button:disabled{opacity:.38;cursor:default}.play{width:100%;background:#238b59;box-shadow:0 3px #19683f;flex:none}.message{margin:0;color:#563b7c;font-size:13px;text-align:center}.message:empty{display:none}@media(max-height:560px){.shell{gap:7px;padding:8px}.card{padding:10px;gap:5px}.art{min-height:95px;max-height:140px}.art svg{max-height:125px}.title{font-size:17px}.copy{font-size:14px}.nav button,.play{min-height:40px;padding:7px}.heading h1{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><button class="exit" id="exit" aria-label="Kembali ke permainan / Return to game"> ← </button><div class="heading"><h1>Cara Bermain <span class="en">/ How to Play</span></h1><p>Ratio Basket Challenge</p></div></header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<article class="card" aria-live="polite">
+<div class="step" id="step"></div><div class="art" id="art" aria-hidden="true"></div>
+<h2 class="title" id="title"></h2><div class="copy" id="copy"></div>
+</article>
+<nav class="nav"><button class="prev" id="prev">← Sebelum<br><i>Previous</i></button><button class="next" id="next">Seterusnya →<br><i>Next</i></button></nav>
+<button class="play" id="play">Kembali ke Permainan / <i>Return to Game</i></button>
+<p class="message" id="message" role="status"></p>
+</main>
+<script>
+const colors=['#3289ef','#ee4651','#f8c72e'], outlines=['#1864bd','#ba283c','#c59410'];
+const svg=(s)=>'<svg viewBox="0 0 300 160" xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
+function ball(x,y,i,r=11){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+colors[i]+'" stroke="'+outlines[i]+'" stroke-width="1.5"/><ellipse cx="'+(x-r*.28)+'" cy="'+(y-r*.35)+'" rx="'+r*.32+'" ry="'+r*.2+'" fill="white" opacity=".8"/>'}
+function baskets(counts,y=38){return counts.map((n,i)=>{let x=9+i*100;let b='';for(let j=0;j<n;j++)b+=ball(x+22+(j%3)*23,y+82-Math.floor(j/3)*23,i,10);return b+'<path d="M'+x+' '+(y+12)+' l8 84 h70 l8 -84" fill="none" stroke="'+outlines[i]+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'}).join('')}
+const label=(x,y,t,size=18,color='#60339c')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="bold" fill="'+color+'">'+t+'</text>';
+const check=(title)=>'<rect x="34" y="47" width="232" height="62" rx="19" fill="#258c59"/>'+label(150,73,'✓',24,'#fff')+label(150,95,title,15,'#fff');
+const pages=[
+{ms:'Seret bola',en:'Drag the balls',a:'Seret bola biru, merah dan kuning ke dalam bakul yang sepadan dengan warnanya.',b:'Drag the blue, red and yellow balls into their matching coloured baskets.',art:svg(baskets([0,0,0],40)+[0,1,2].map(i=>ball(52+i*100,18,i,14)+'<path d="M'+(52+i*100)+' 35 v24 m-6 -7 l6 7 6 -7" fill="none" stroke="'+outlines[i]+'" stroke-width="3" stroke-linecap="round"/>').join(''))},
+{ms:'Bina nisbah asal',en:'Build the original ratio',a:'Masukkan bola mengikut bilangan yang diberikan. Contohnya, 1 bola biru, 2 bola merah dan 3 bola kuning membentuk nisbah 1 : 2 : 3.',b:'Add the given number of balls. For example, 1 blue, 2 red and 3 yellow balls form the ratio 1 : 2 : 3.',art:svg(baskets([1,2,3],0)+label(150,145,'1 : 2 : 3',25))},
+{ms:'Keluarkan bola berlebihan',en:'Remove extra balls',a:'Jika terlebih memasukkan bola, tekan butang (−) di bawah bakul warna berkenaan untuk mengeluarkan sebiji bola.',b:'If you add too many balls, tap the (−) button below the matching basket to remove one ball.',art:svg(baskets([2,4,6],0)+[0,1,2].map(i=>'<rect x="'+(28+i*100)+'" y="113" width="45" height="37" rx="11" fill="'+colors[i]+'"/>'+label(50+i*100,140,'−',29,i===2?'#563a00':'white')).join(''))},
+{ms:'Semak nisbah asal',en:'Check the original ratio',a:'Tekan CHECK ANSWER. Jika jawapan betul, arahan untuk membina nisbah setara akan dipaparkan. Jika salah, ubah bilangan bola dan cuba lagi.',b:'Tap CHECK ANSWER. If correct, the instructions for an equivalent ratio will appear. If incorrect, adjust the balls and try again.',art:svg(check('CHECK ANSWER'))},
+{ms:'Bina nisbah setara',en:'Build an equivalent ratio',a:'Tambahkan bola tanpa mengosongkan bakul sehingga setiap bilangan asal didarab dengan faktor yang diberikan. Contoh: 1 : 2 : 3 didarab dengan 2 menjadi 2 : 4 : 6.',b:'Add balls without emptying the baskets until every original quantity is multiplied by the given factor. For example, 1 : 2 : 3 multiplied by 2 becomes 2 : 4 : 6.',art:svg(label(150,26,'1 : 2 : 3',25)+label(150,51,'↓  × 2',18)+baskets([2,4,6],48))},
+{ms:'Lengkapkan lima soalan',en:'Complete all five questions',a:'Tekan CHECK ANSWER untuk menyemak nisbah setara. Apabila betul, tekan sekali lagi untuk meneruskan. Lengkapkan 5 soalan. PLAY AGAIN mengulang permainan dari awal.',b:'Tap CHECK ANSWER to verify the equivalent ratio. When correct, tap again to continue. Complete all 5 questions. PLAY AGAIN restarts the game.',art:svg('<path d="M105 12h90v38q0 44-45 44t-45-44Z" fill="#ffd34d" stroke="#d49b17" stroke-width="3"/><path d="M105 25H82q0 48 37 48M195 25h23q0 48-37 48" stroke="#e2a91d" stroke-width="6" fill="none"/><rect x="141" y="92" width="18" height="24" fill="#d49b17"/><rect x="112" y="115" width="76" height="10" rx="4" fill="#d49b17"/>'+label(150,66,'★',38,'#a66b08')+label(150,151,'5 soalan / 5 questions',17))}
+];
+let index=0;
+const el=id=>document.getElementById(id);
+function render(){let p=pages[index];el('progress').innerHTML=pages.map((_,i)=>'<span class="'+(i<=index?'on':'')+'"></span>').join('');el('step').textContent=(index+1)+' / '+pages.length;el('art').innerHTML=p.art;el('title').innerHTML=p.ms+'<br><i>'+p.en+'</i>';el('copy').innerHTML='<p>'+p.a+'</p><p class="en">'+p.b+'</p>';el('prev').disabled=index===0;el('next').disabled=false;el('next').innerHTML=index===pages.length-1?'Mula semula ↻<br><i>Start over</i>':'Seterusnya →<br><i>Next</i>';el('message').textContent=''}
+el('prev').onclick=()=>{if(index>0){index--;render()}};
+el('next').onclick=()=>{index=(index+1)%pages.length;render()};
+function goBack(){if(window.AppInventor&&typeof window.AppInventor.setWebViewString==='function'){window.AppInventor.setWebViewString('BACK_TO_GAME')}else{el('message').textContent='Buka halaman ini dalam aplikasi MATHGIC RATIO untuk kembali ke permainan. / Open this page in the MATHGIC RATIO app to return to the game.'}}
+el('exit').onclick=goBack;el('play').onclick=goBack;render();
+</script>
+</body>
+</html>
