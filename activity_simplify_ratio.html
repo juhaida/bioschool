@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Permudahkan Nisbah | MATHGIC RATIO</title>
+<style>
+:root{--purple:#7542b8;--deep:#54268f;--ink:#34264e;--muted:#79668e;--line:#e1d3f4;--soft:#f4edff;--green:#177746;--red:#a82e44;--colors:#e94e64}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.35 Arial,sans-serif;background:linear-gradient(150deg,#e9dcff,#fbf8ff 42%,#efe6ff);min-height:100vh}main{width:100%;max-width:500px;margin:auto;padding:12px;display:flex;flex-direction:column;gap:10px}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default;opacity:.5}button:focus-visible,input:focus-visible{outline:3px solid #e8af18;outline-offset:3px}em{display:block;font:inherit;font-style:italic;margin-top:2px}.header{display:flex;align-items:center;gap:10px;padding:5px 0}.brand{font-size:11px;letter-spacing:1px;font-weight:bold;color:#7457a2}.header h1{font-size:20px;line-height:1.15;margin:4px 0;color:var(--deep)}.back{border:0;border-radius:13px;width:43px;height:43px;flex:none;background:var(--purple);color:#fff;font-size:24px;font-weight:bold;box-shadow:0 3px #522b87}.card{background:white;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 5px 12px #5f319a15}.hero{background:linear-gradient(140deg,#572793,#8957ce);color:white;border-radius:20px;padding:15px}.hero h2{font-size:20px;line-height:1.18;margin:0}.hero p{font-size:15px;margin:9px 0 0}.status{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:bold;color:var(--muted)}.score{background:#e4f6eb;color:var(--green);padding:6px 9px;border-radius:10px}.progress{height:7px;background:#e1d4f6;border-radius:8px;overflow:hidden}.progress span{display:block;background:#8b56d3;height:100%;border-radius:8px}.bi{margin:5px 0}.q-label{font-weight:bold;color:var(--deep);font-size:15px;margin:0 0 7px}.ratio-display{font-size:28px;font-weight:bold;color:var(--deep);text-align:center;letter-spacing:1px;margin:1px 0 8px}.model{border-radius:14px;background:#fbf8ff;border:1px solid var(--line);padding:8px;display:grid;gap:6px}.model-row{display:flex;align-items:flex-start;gap:7px;padding:5px 3px;border-radius:9px;background:#fff}.model-label{width:57px;flex:none;padding:3px;text-align:center;font-size:12px;font-weight:bold;line-height:1.15}.model-label strong{display:block;font-size:20px}.object-area{display:flex;flex-wrap:wrap;align-items:center;gap:4px;flex:1;min-width:0}.dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--dot);border:1px solid #0003;box-shadow:inset 1px 2px 1px #ffffff70;flex:none}.group{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;padding:4px;border:1.5px solid #a98ace;border-radius:6px;background:#f6f0ff;max-width:100%;min-height:22px}.group .dot{width:12px;height:12px}.model-caption{font-size:13px;color:var(--muted);line-height:1.25;margin-top:7px;text-align:center}.step-head{background:#eee4ff;padding:8px 10px;border-radius:10px;color:var(--deep);font-weight:bold;font-size:14px;margin:11px 0 6px}.factors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:8px 0}.factor{border:2px solid #d8c5f5;border-radius:12px;background:#fff;color:var(--deep);font-weight:bold;min-height:44px;font-size:20px}.factor.selected{background:#7442b8;color:#fff;border-color:#7442b8}.factor:disabled{opacity:.62}.mathrow{display:flex;align-items:center;justify-content:center;gap:6px;margin:9px 0}.quantity{flex:1;min-width:0;text-align:center}.quantity .orig{font-weight:bold;color:#54318a;font-size:20px;background:#f5eeff;border-radius:9px;padding:5px}.divisor{font-weight:bold;font-size:15px;color:#7745b7;margin:3px 0}.quantity input{width:100%;max-width:115px;text-align:center;border:2px solid #bba1e7;background:#fcf9ff;border-radius:10px;padding:8px 3px;font-size:23px;font-weight:bold;color:var(--deep);height:46px}.quantity input:disabled{background:#e6f7ed;opacity:1;border-color:#a7d4bb;color:var(--green)}.colon{color:var(--purple);font-weight:bold;font-size:23px;padding-top:55px}.actions{display:flex;gap:8px;margin-top:10px}.btn{flex:1;border:0;min-height:45px;padding:10px 8px;border-radius:13px;background:var(--purple);color:white;font-weight:bold;box-shadow:0 3px #542b90;line-height:1.18}.btn.secondary{background:#ede3fc;color:var(--deep);box-shadow:0 3px #d0b8ef}.btn.green{background:#258c59;box-shadow:0 3px #1b6540}.btn:disabled{opacity:.5;box-shadow:none}.feedback{display:none;margin-top:10px;border-radius:12px;padding:10px;font-size:14px;line-height:1.3}.feedback.show{display:block}.feedback.good{background:#e3f6ec;color:var(--green)}.feedback.bad{background:#fff0f2;color:var(--red)}.feedback.hint{background:#fff4d5;color:#775410}.history{font-size:13px;background:#f3edff;padding:7px 9px;border-radius:10px;color:#684493;margin:8px 0}.history b{font-size:14px}.dash{border:0;height:1px;background:#e6d8f8;margin:11px 0}.sample-rule{text-align:center;font-size:15px;font-weight:bold;color:var(--deep);margin:8px 0}.sample-result{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px;background:#e9f7ef;color:var(--green);border-radius:12px;font-size:27px;font-weight:bold}.sample-result .dot{width:18px;height:18px}.sample-result .mini{display:flex;gap:3px}.result{text-align:center}.trophy{font-size:58px}.large{font-size:38px;color:var(--deep);font-weight:bold;margin:4px 0}.result h2{color:var(--deep);font-size:22px;margin:8px 0}.result .metric{border-radius:14px;background:#f0e8ff;padding:12px;margin:12px 0}.metric strong{font-size:28px;color:var(--deep)}.result .bi{margin:7px 0}.small{font-size:13px;color:var(--muted)}.level-chip{display:inline-block;font-size:12px;font-weight:bold;color:var(--deep);background:#f1e7ff;padding:5px 9px;border-radius:20px;margin-bottom:6px}.startup{color:var(--muted);font-size:14px;text-align:center}.arrow{text-align:center;color:var(--deep);font-weight:bold;font-size:19px;margin:5px 0}#next[hidden],#answerPanel[hidden],#factorPanel[hidden]{display:none!important}
+@media(max-width:360px){main{padding:9px;gap:8px}.card{padding:11px}.header h1{font-size:18px}.dot{width:12px;height:12px}.group .dot{width:10px;height:10px}.group{gap:2px;padding:3px}.model-label{width:48px;font-size:11px}.model-label strong{font-size:18px}.object-area{gap:3px}.ratio-display{font-size:25px}.factors{gap:5px}.quantity input{height:42px}.btn{font-size:14px}}
+</style>
+</head>
+<body>
+<main id="app"><header class="header"><div><div class="brand">MATHGIC RATIO</div><h1>Permudahkan Nisbah<em>Simplify Ratios</em></h1></div></header>
+<section class="card"><p class="q-label">Bahagikan semua kuantiti dengan faktor sepunya.<em>Divide every quantity by a common factor.</em></p><div class="ratio-display">12 : 18</div><div class="arrow">↓ ÷ 6</div><div class="sample-result">2 : 3</div><p class="startup" id="startup">Memuatkan aktiviti… / Loading activity…</p><noscript><p>JavaScript diperlukan. / <i>JavaScript is required.</i></p></noscript></section></main>
+<script>
+(function(){
+'use strict';
+const questions=[[12,18],[8,20],[15,25],[16,24],[6,12,18],[9,15,21],[8,16,24],[10,15,20]];
+const palette=[{ms:'Merah',en:'Red',hex:'#e94e64'},{ms:'Kuning',en:'Yellow',hex:'#f5c536'},{ms:'Biru',en:'Blue',hex:'#4388ed'}];
+const app=document.getElementById('app');
+const el=id=>document.getElementById(id);
+const bi=(a,b)=>'<div class="bi">'+a+'<em>'+b+'</em></div>';
+function gcd(a,b){while(b){let t=b;b=a%b;a=t}return Math.abs(a)}
+function fpb(values){return values.reduce((a,b)=>gcd(a,b))}
+const ratio=values=>values.join(' : ');
+const isFactor=(values,n)=>Number.isInteger(n)&&n>1&&values.every(v=>v%n===0);
+function makeOptions(values){
+ let g=fpb(values),good=[];
+ for(let i=2;i<=g;i++)if(g%i===0)good.push(i);
+ // Always include the greatest common factor, at least a smaller valid factor when available.
+ let opts=[g];if(good.length>1)opts.push(good[0]);
+ let candidates=[2,3,4,5,6,7,8,9,10,12,15,16];
+ for(let i of candidates)if(!opts.includes(i)&&i<=Math.max(...values)&&!isFactor(values,i)){opts.push(i);if(opts.length===4)break}
+ for(let i=2;opts.length<4;i++)if(!opts.includes(i))opts.push(i);
+ return opts.sort((a,b)=>a-b);
+}
+function heading(showBack){return '<header class="header">'+(showBack?'<button class="back" id="back" aria-label="Kembali / Back">←</button>':'')+'<div><div class="brand">MATHGIC RATIO</div><h1>Permudahkan Nisbah<em>Simplify Ratios</em></h1></div></header>'}
+function dots(count,c){return Array.from({length:count},()=>'<span class="dot" style="--dot:'+c+'"></span>').join('')}
+function model(values,div=1){
+ return '<div class="model">'+values.map((n,i)=>{let p=palette[i],objects=div>1?Array.from({length:n/div},()=>'<span class="group">'+dots(div,p.hex)+'</span>').join(''):dots(n,p.hex);return '<div class="model-row"><div class="model-label"><strong>'+n+'</strong>'+p.ms+'<em>'+p.en+'</em></div><div class="object-area" aria-label="'+n+' '+p.en+'">'+objects+'</div></div>'}).join('')+'</div>'
+}
+let index=0,current=[],divisor=0,phase='factor',steps=[],score=0,first=0,wrong=false;
+function scrollTop(){if(typeof window.scrollTo==='function')window.scrollTo(0,0)}
+function intro(){
+ scrollTop();
+ app.innerHTML=heading(false)+'<section class="hero"><h2>LO3 • 4.1.3</h2><p>Ungkapkan nisbah dua dan tiga kuantiti dalam bentuk termudah.<em>Express ratios of two and three quantities in their simplest form.</em></p></section><section class="card"><p class="q-label">Contoh / <i>Example</i></p><div class="ratio-display">12 : 18</div>'+model([12,18],6)+'<div class="sample-rule">Bahagi kedua-dua kuantiti dengan 6.<em>Divide both quantities by 6.</em></div><div class="arrow">12 ÷ 6 : 18 ÷ 6</div><div class="sample-result"><span class="mini">'+dots(2,palette[0].hex)+'</span><span>2 : 3</span><span class="mini">'+dots(3,palette[1].hex)+'</span></div><div class="model-caption">Setiap kumpulan 6 objek mewakili 1 bahagian.<em>Each group of 6 objects represents 1 part.</em></div><hr class="dash">'+bi('Pilih faktor sepunya. Bahagikan setiap kuantiti dengan faktor yang sama. Ulang sehingga tiada lagi faktor sepunya selain 1.','Choose a common factor. Divide every quantity by the same factor. Repeat until there is no common factor other than 1.')+'<div class="actions"><button class="btn green" id="start">Mula Aktiviti • 8 Soalan<em>Start Activity • 8 Questions</em></button></div></section>';
+ el('start').onclick=start
+}
+function start(){index=0;score=0;first=0;load()}
+function load(){current=questions[index].slice();divisor=0;phase='factor';steps=[];wrong=false;render()}
+function historyMarkup(){return steps.length?'<div class="history">'+steps.map(s=>'<div><b>'+ratio(s.before)+'</b> ÷ '+s.div+' = <b>'+ratio(s.after)+'</b></div>').join('')+'</div>':''}
+function render(){
+ scrollTop();
+ let q=questions[index],done=phase==='done',input=phase==='answer';
+ let notice=input?(divisor===fpb(current)?'<div class="feedback show good" role="status">'+bi('Tepat! '+divisor+' ialah faktor sepunya terbesar (FSTB).','Excellent! '+divisor+' is the greatest common factor (GCF).')+'</div>':'<div class="feedback show hint" role="status">'+bi('Perhatian: '+divisor+' ialah faktor sepunya, tetapi bukan faktor sepunya terbesar (FSTB). Anda boleh teruskan atau pilih Tukar Faktor.','Note: '+divisor+' is a common factor, but not the greatest common factor (GCF). You may continue or choose Change Factor.')+'</div>'):'';
+ app.innerHTML=heading(true)+'<div class="status"><span>Soalan / <i>Question</i> '+(index+1)+'/8</span><span class="score">✓ '+score+'/8</span></div><div class="progress"><span style="width:'+((index+1)/8*100)+'%"></span></div><section class="card"><span class="level-chip">'+(q.length===2?'2 Kuantiti / <i>2 Quantities</i>':'3 Kuantiti / <i>3 Quantities</i>')+'</span><p class="q-label">Permudahkan nisbah berikut.<em>Simplify the following ratio.</em></p><div class="ratio-display">'+ratio(current)+'</div>'+notice+historyMarkup()+model(current,input?divisor:1)+(input?'<div class="model-caption">Setiap kumpulan mempunyai '+divisor+' objek.<em>Each group contains '+divisor+' objects.</em></div>':'')+
+ (phase==='factor'?'<div class="step-head">Pilih faktor sepunya.<em>Choose a common factor.</em></div><div class="factors">'+makeOptions(current).map(n=>'<button class="factor" data-factor="'+n+'">÷ '+n+'</button>').join('')+'</div><div class="small">'+bi('Semua kuantiti mesti boleh dibahagi tanpa baki.','Every quantity must be divisible with no remainder.')+'</div>':'')+
+ (input?'<div class="step-head">Bahagikan setiap kuantiti dengan '+divisor+'.<em>Divide every quantity by '+divisor+'.</em></div><div class="mathrow">'+current.map((v,i)=>(i?'<span class="colon">:</span>':'')+'<div class="quantity"><div class="orig">'+v+'</div><div class="divisor">÷ '+divisor+' ↓</div><input id="n'+i+'" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="Jawapan '+(i+1)+' / Answer '+(i+1)+'" placeholder="?"></div>').join('')+'</div>':'')+
+ (done?'<div class="sample-result">'+ratio(current)+'</div><div class="model-caption">Nisbah dalam bentuk termudah.<em>Ratio in its simplest form.</em></div>':'')+
+ '<div class="actions">'+(!done?'<button id="hint" class="btn secondary">Petunjuk<em>Hint</em></button>':'')+(input?'<button id="change" class="btn secondary">Tukar Faktor<em>Change Factor</em></button><button class="btn green" id="check">Semak<em>Check</em></button>':'')+'</div><div class="feedback" role="status" id="feedback"></div>'+(done?'<div class="actions"><button id="next" class="btn green">'+(index===7?'Lihat Keputusan<em>View Result</em>':'Seterusnya<em>Next</em>')+'</button></div>':'')+'</section>';
+ el('back').onclick=intro;
+ app.querySelectorAll('[data-factor]').forEach(b=>b.onclick=()=>choose(Number(b.dataset.factor)));
+ if(el('hint'))el('hint').onclick=hint;
+ if(el('change'))el('change').onclick=()=>{divisor=0;phase='factor';render()};
+ if(el('check')){el('check').onclick=check;app.querySelectorAll('input').forEach(b=>b.onkeydown=e=>{if(e.key==='Enter')check()})}
+ if(el('next'))el('next').onclick=next
+}
+function feedback(ms,en,type){let f=el('feedback');f.className='feedback show '+type;f.innerHTML=bi(ms,en)}
+function choose(n){
+ if(phase!=='factor')return;
+ if(!isFactor(current,n)){wrong=true;feedback(n+' bukan faktor sepunya bagi semua kuantiti. Cuba lagi.',n+' is not a common factor of all quantities. Try again.','bad');return}
+ divisor=n;phase='answer';render();
+}
+function hint(){
+ if(phase==='factor'){let g=fpb(current);feedback('Faktor sepunya terbesar ialah '+g+'.','The greatest common factor is '+g+'.','hint')}
+ else if(phase==='answer'){feedback('Kira bilangan kumpulan atau bahagi '+current[0]+' dengan '+divisor+' dahulu.','Count the groups or divide '+current[0]+' by '+divisor+' first.','hint')}
+}
+function check(){
+ if(phase!=='answer')return;
+ let vals=current.map((v,i)=>el('n'+i).value.trim());
+ if(vals.some(v=>!/^\d+$/.test(v))){feedback('Isi semua ruang dengan nombor bulat.','Fill every box with a whole number.','bad');return}
+ let expected=current.map(v=>v/divisor);
+ if(!vals.every((v,i)=>Number(v)===expected[i])){wrong=true;feedback('Belum tepat. Bahagikan setiap kuantiti dengan '+divisor+' dan cuba lagi.','Not quite. Divide each quantity by '+divisor+' and try again.','bad');return}
+ steps.push({before:current.slice(),div:divisor,after:expected.slice()});current=expected;divisor=0;
+ if(fpb(current)===1){phase='done';score++;if(!wrong)first++;render();feedback('Syabas! '+ratio(current)+' ialah bentuk termudah.','Well done! '+ratio(current)+' is in its simplest form.','good')}
+ else{phase='factor';render();feedback('Betul! Nisbah '+ratio(current)+' masih boleh dipermudahkan. Pilih faktor sepunya lagi.','Correct! '+ratio(current)+' can still be simplified. Choose another common factor.','good')}
+}
+function next(){if(phase!=='done')return;if(index<questions.length-1){index++;load()}else result()}
+function result(){scrollTop();app.innerHTML=heading(true)+'<section class="card result"><div class="trophy">🏆</div><h2>Tahniah!<em>Congratulations!</em></h2><div class="large">'+score+' / 8</div>'+bi('Soalan dilengkapkan','Questions completed')+'<div class="metric"><strong>'+first+' / 8</strong>'+bi('Betul pada percubaan pertama','Correct on the first attempt')+'</div>'+bi('Anda telah berlatih memudahkan nisbah dua dan tiga kuantiti.','You have practised simplifying ratios of two and three quantities.')+'<div class="actions"><button class="btn secondary" id="home">Panduan<em>Instructions</em></button><button class="btn green" id="restart">Main Semula<em>Play Again</em></button></div></section>';el('back').onclick=intro;el('home').onclick=intro;el('restart').onclick=start}
+try{intro()}catch(e){let n=el('startup');if(n)n.textContent='Sila buka fail menggunakan Chrome. / Please open the file using Chrome.';console.error(e)}
+})();
+</script>
+</body>
+</html>
